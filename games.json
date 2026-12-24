@@ -1,5 +1,18 @@
 [
   {
+    "id": "build-a-rocket",
+    "title": "Build a Rocket!",
+    "category": "Simulation",
+    "description": "Build a backyard rocket, dodge debris and earn your way to the stars.",
+    "instructions": "Buy parts, then use the hangar to fit extra tanks, boosters and cargo. Ignite in the green zone. Collect coins and fuel, dodge rocks and unlock launch sites through the trophy menu.",
+    "controls": "Space to launch and ignite, hold Up or W for thrust, A/D or arrows to steer, B to boost and S to drop an empty tank. Touch controls are on screen.",
+    "thumbnail": "assets/thumbnails/build-a-rocket.webp",
+    "url": "games/build-a-rocket/",
+    "featured": false,
+    "background": "#73cbff",
+    "scoreLabel": "Best altitude (m)"
+  },
+  {
     "id": "neon-roll",
     "title": "Neon Roll",
     "category": "Racing",

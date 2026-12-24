@@ -1,0 +1,385 @@
+@font-face {
+  font-family: Lilita;
+  src: url(../../assets/fonts/lilita.woff);
+}
+@font-face {
+  font-family: Nunito;
+  src: url(../../assets/fonts/nunito.woff);
+}
+* {
+  box-sizing: border-box;
+  touch-action: manipulation;
+}
+:root {
+  --ink: #141b39;
+  --sun: #ffcf34;
+  --panel: #27365d;
+  --gap: clamp(5px, 1vw, 14px);
+  color: white;
+  font:
+    800 clamp(14px, 2.1vh, 19px) Nunito,
+    sans-serif;
+  user-select: none;
+}
+body {
+  margin: 0;
+  background: var(--ink);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+}
+canvas,
+img {
+  image-rendering: pixelated;
+}
+#sky {
+  width: 100%;
+  height: 0;
+  flex: 1;
+  touch-action: none;
+}
+header,
+#nav,
+#wallet,
+button,
+.row,
+#dock,
+.badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--gap);
+}
+header {
+  position: absolute;
+  top: var(--gap);
+  left: var(--gap);
+  right: var(--gap);
+  justify-content: space-between;
+  pointer-events: none;
+}
+#nav,
+button {
+  pointer-events: auto;
+}
+button,
+.badge,
+input {
+  border: 3px solid var(--ink);
+  border-radius: 10px;
+  background: #364b79;
+  color: white;
+  padding: 0.5em 0.75em;
+  font:
+    1.15rem Lilita,
+    sans-serif;
+  box-shadow:
+    inset 0 3px #ffffff35,
+    inset 0 -4px #141b3955,
+    0 3px var(--ink);
+  text-shadow: 0 2px #15193988;
+  cursor: pointer;
+}
+button:hover {
+  filter: brightness(1.13);
+}
+button:active {
+  transform: translateY(3px);
+  box-shadow: inset 0 3px #0003;
+}
+button:focus-visible {
+  outline: 3px solid #2ff;
+}
+button:disabled {
+  opacity: 0.58;
+  cursor: default;
+}
+.badge {
+  background: #223156;
+  padding: 0.15em 0.55em 0.15em 0.2em;
+  gap: 0.25em;
+  min-height: 2.2em;
+  cursor: default;
+}
+.badge:first-child,
+b,
+.price {
+  color: #ffe567;
+}
+img {
+  width: 1.7em;
+  height: 1.7em;
+}
+#nav button,
+.close {
+  padding: 0;
+  width: 2.2em;
+  height: 2.2em;
+}
+svg {
+  width: 1.25em;
+  height: 1.25em;
+  fill: currentColor;
+}
+#goal,
+#notice {
+  position: absolute;
+  top: calc(3.2rem + var(--gap));
+  left: 50%;
+  transform: translateX(-50%);
+  font: 1.28rem Lilita;
+  white-space: nowrap;
+  text-align: center;
+  text-shadow:
+    0 2px var(--ink),
+    2px 0 var(--ink),
+    -2px 0 var(--ink),
+    0 -2px var(--ink),
+    0 3px var(--ink);
+  pointer-events: none;
+}
+#notice {
+  top: 27%;
+  color: #ffec61;
+  font-size: 1.6rem;
+}
+#dock {
+  padding: var(--gap) var(--gap) calc(var(--gap) + 4px);
+  background: #202d50;
+  border-top: 4px solid var(--ink);
+  box-shadow: inset 0 3px #506189;
+}
+.part {
+  position: relative;
+  flex: 1;
+  max-width: 155px;
+  flex-direction: column;
+  gap: 0;
+  padding: 0.22em 0 0.38em;
+  font-size: clamp(14px, 2.35vh, 22px);
+}
+.part img {
+  width: clamp(39px, 7.6vh, 79px);
+  height: auto;
+}
+.part small {
+  position: absolute;
+  right: 5%;
+  top: 5%;
+  font: 800 0.65em Nunito;
+  color: #ccddff;
+}
+.price {
+  font-size: 0.9em;
+}
+.primary {
+  background: var(--sun);
+  box-shadow:
+    inset 0 4px #fff58a,
+    inset 0 -6px #f69923,
+    0 3px var(--ink);
+  color: #412531;
+  text-shadow: 0 1px #fff5a7;
+}
+.launch {
+  font-size: clamp(21px, 3vw, 40px);
+  align-self: stretch;
+  flex-direction: column;
+  gap: 0;
+  width: 23%;
+  max-width: 285px;
+}
+.launch img {
+  width: 1.6em;
+  height: 1.6em;
+}
+dialog {
+  background: var(--panel);
+  color: white;
+  width: min(94vw, 470px);
+  border: 4px solid var(--ink);
+  border-radius: 16px;
+  padding: 1em;
+  box-shadow:
+    inset 0 4px #ffffff36,
+    0 5px var(--ink);
+  text-align: center;
+  max-height: 92dvh;
+}
+dialog::backdrop {
+  background: #11173599;
+}
+.close {
+  position: absolute;
+  right: 0.6em;
+  top: 0.6em;
+  background: #c13c51;
+}
+h2,
+h3 {
+  font: 1.8rem Lilita;
+  margin: 0.12em 1.1em 0.5em;
+}
+h3 {
+  font-size: 1.3rem;
+  margin: 0.5em 0;
+  color: #8ceaff;
+}
+p {
+  margin: 0.65em 0;
+}
+.row {
+  justify-content: space-between;
+  margin: 0.45em 0;
+  text-align: left;
+  background: #18234288;
+  padding: 0.4em 0.6em;
+  border-radius: 8px;
+  gap: 6px;
+}
+.row button {
+  font-size: 1rem;
+}
+.row span {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+input {
+  min-width: 0;
+  flex: 1;
+  user-select: text;
+  font: inherit;
+}
+.preview {
+  display: block;
+  width: 100%;
+  height: 8rem;
+  object-fit: contain;
+  background: #1b2647;
+  border-radius: 9px;
+  touch-action: none;
+}
+.drag {
+  touch-action: none;
+  cursor: grab;
+}
+#meter {
+  height: 1.2rem;
+  border: 3px solid var(--ink);
+  background: linear-gradient(
+    90deg,
+    #ec5d50,
+    #ffda38 42%,
+    #46e794 42% 58%,
+    #ffda38 58%,
+    #ec5d50
+  );
+  border-radius: 5px;
+}
+#needle {
+  height: 140%;
+  width: 4px;
+  background: white;
+  outline: 2px solid var(--ink);
+  position: relative;
+  top: -20%;
+}
+#dock.fly button {
+  touch-action: none;
+  flex: 1;
+  max-width: 165px;
+  min-height: 3.4em;
+  padding: 0.35em;
+}
+progress {
+  display: block;
+  width: 100%;
+  accent-color: #50efab;
+  height: 1rem;
+}
+@media (max-width: 650px) {
+  #dock.build {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+  }
+  .launch {
+    grid-column: 1/-1;
+    flex-direction: row;
+    width: 100%;
+    max-width: none;
+    padding: 4px;
+    font-size: 24px;
+  }
+  .part {
+    font-size: clamp(12px, 3.6vw, 17px);
+  }
+  .part img {
+    width: 39px;
+  }
+  .part small {
+    font-size: 9px;
+    right: 2px;
+    top: 1px;
+  }
+  #nav button,
+  .badge {
+    font-size: 14px;
+  }
+  #wallet {
+    align-items: start;
+    flex-direction: column;
+  }
+  #goal {
+    top: 5.7rem;
+    font-size: 1.1rem;
+  }
+  #dock.fly button {
+    font-size: 14px;
+    padding: 3px;
+  }
+}
+@media (max-height: 475px) {
+  #dock.build {
+    display: flex;
+  }
+  .launch {
+    width: 19%;
+    font-size: 18px;
+    flex-direction: column;
+  }
+  .part {
+    font-size: 13px;
+  }
+  .part img {
+    width: 29px;
+  }
+  #goal {
+    top: 3.4rem;
+    font-size: 14px;
+  }
+  #wallet {
+    flex-direction: row;
+  }
+}
+.drag,
+.drag img {
+  display: inline-block;
+  touch-action: none;
+  vertical-align: middle;
+}
+.drag img {
+  pointer-events: none;
+}
+@media (max-height: 610px) {
+  .preview {
+    height: 6rem;
+  }
+  dialog {
+    padding: 0.65em;
+  }
+  .row {
+    margin: 0.28em 0;
+    padding: 0.25em 0.5em;
+  }
+}
