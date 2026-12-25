@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Short Fuse</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<section>
+<h1>SHORT<br><span>FUSE</span><svg viewBox="0 0 80 80" aria-hidden="true"><path d="M8 54L15 6 31 10 20 56M28 56L60 15 72 30 36 64M40 69L74 55 77 72 42 77"/></svg></h1>
+<p id="tag">Defuse the bomb in 30 seconds.</p>
+<div id="brief" hidden aria-live="polite">
+<div id="step"></div>
+<h2 id="clue"></h2>
+<div id="feedback"></div>
+</div>
+<button id="start"></button>
+<button id="back" hidden>Back to menu</button>
+</section>
+<article>
+<div id="model"></div>
+<nav>
+<button id="prev" aria-label="Previous bomb">❮</button>
+<div><div id="name"></div><div id="dots"></div></div>
+<button id="next" aria-label="Next bomb">❯</button>
+</nav>
+</article>
+</main>
+<script src="../neon-roll/lib/three.min.js"></script>
+<script src="model.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

@@ -1,5 +1,19 @@
 [
   {
+    "id": "short-fuse",
+    "title": "Short Fuse",
+    "category": "Puzzle",
+    "description": "Three bombs, 30 seconds. Crack the clues before the clock hits zero.",
+    "instructions": "Pick a bomb with the arrows. Follow the clues to cut wires, solve keypad codes or repeat a flashing sequence. A mistake costs five seconds. Keep defusing bombs to build a streak.",
+    "controls": "Tap the wires or buttons, or use the number keys. Use the arrow keys to choose a bomb and Enter to start.",
+    "thumbnail": "assets/thumbnails/short-fuse.webp",
+    "url": "games/short-fuse/",
+    "featured": false,
+    "background": "#087e86",
+    "dark": true,
+    "scoreLabel": "Best streak"
+  },
+  {
     "id": "build-a-rocket",
     "title": "Build a Rocket!",
     "category": "Simulation",
